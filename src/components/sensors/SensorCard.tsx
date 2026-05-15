@@ -1,23 +1,22 @@
-import React from 'react';
-import { Sensor } from '../../types/sensor';
+import { Sensor } from "../../types/sensor";
 import {
   tempColorClass,
   humidityColorClass,
   soilLabel,
   isSensorStale,
   formatTime,
-} from '../../utils/sensorHelpers';
-import { ZONE_LABELS } from '../../utils/constants';
+} from "../../utils/sensorHelpers";
+import { ZONE_LABELS } from "../../utils/constants";
 
 interface Props {
   sensor: Sensor;
 }
 
 // Иконка зависит от типа датчика
-function sensorIcon(type: Sensor['type']): string {
-  if (type === 'dht11') return '🌡';
-  if (type === 'soil')  return '🌱';
-  return '🌧';
+function sensorIcon(type: Sensor["type"]): string {
+  if (type === "dht11") return "🌡";
+  if (type === "soil") return "🌱";
+  return "🌧";
 }
 
 export function SensorCard({ sensor }: Props) {
@@ -27,19 +26,21 @@ export function SensorCard({ sensor }: Props) {
   return (
     <div
       className={`bg-gray-800 rounded-xl p-4 border transition-colors ${
-        stale
-          ? 'border-gray-700 opacity-60'
-          : 'border-gray-700 hover:border-green-600'
+        stale ?
+          "border-gray-700 opacity-60"
+        : "border-gray-700 hover:border-green-600"
       }`}
     >
       {/* Шапка карточки */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <span>{sensorIcon(sensor.type)}</span>
-          <span className="text-white text-sm font-semibold">{sensor.name}</span>
+          <span className="text-white text-sm font-semibold">
+            {sensor.name}
+          </span>
         </div>
         <span
-          className={`w-2 h-2 rounded-full ${sensor.online && !stale ? 'bg-green-400' : 'bg-gray-600'}`}
+          className={`w-2 h-2 rounded-full ${sensor.online && !stale ? "bg-green-400" : "bg-gray-600"}`}
         />
       </div>
 
@@ -74,14 +75,16 @@ export function SensorCard({ sensor }: Props) {
         {latest.rain !== undefined && (
           <Row
             label="Осадки"
-            value={latest.rain ? 'Идёт дождь' : 'Без осадков'}
-            valueClass={latest.rain ? 'text-blue-400' : 'text-gray-400'}
+            value={latest.rain ? "Идёт дождь" : "Без осадков"}
+            valueClass={latest.rain ? "text-blue-400" : "text-gray-400"}
           />
         )}
       </div>
 
       {/* Время последнего обновления */}
-      <p className="text-xs text-gray-600 mt-3">{formatTime(latest.timestamp)}</p>
+      <p className="text-xs text-gray-600 mt-3">
+        {formatTime(latest.timestamp)}
+      </p>
     </div>
   );
 }
